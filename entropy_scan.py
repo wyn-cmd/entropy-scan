@@ -60,6 +60,8 @@ def iter_windows(data, window, step):
 # Look for a known container signature near the start of a region
 # The probe window is kept short so random bytes rarely trip a false name
 def identify(blob, probe_limit=512):
+    if not blob:
+        raise ValueError("blob cannot be empty")
     head = blob[:probe_limit]
     best = None
     for signature, name in MAGIC_SIGNATURES:
