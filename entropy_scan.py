@@ -109,6 +109,9 @@ def scan_bytes(data, window=1024, step=128, threshold=7.5, min_region=1024):
 def format_table(path, regions, total):
     lines = []
     lines.append("file: %s (%d bytes)" % (path, total))
+    # Warn when the reported file size is invalid.
+    if total < 0:
+        lines.append("warning: reported file size is invalid")
     if not regions:
         lines.append("no high-entropy regions found")
         return "\n".join(lines)
