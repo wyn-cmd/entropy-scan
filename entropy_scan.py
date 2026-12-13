@@ -75,6 +75,15 @@ def identify(blob, probe_limit=512):
 
 # Group high-entropy windows into regions, tolerating one quiet window in a run
 def scan_bytes(data, window=1024, step=128, threshold=7.5, min_region=1024):
+    # Reject invalid scan parameters so direct callers cannot hang or miscompute
+    if window < 2:
+        raise ValueError("window must be at least 2")
+    if step < 1:
+        raise ValueError("step must be at least 1")
+    if min_region < 1:
+        raise ValueError("min_region must be at least 1")
+    if not 0.0 < threshold <= 8.0:
+        raise ValueError("threshold must be above 0 and at most 8")
     runs = []
     for offset, chunk in iter_windows(data, window, step):
         score = shannon_entropy(chunk)
